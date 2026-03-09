@@ -22,12 +22,32 @@ const AddLeave = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Basic client-side validations
+    if (!formData.leaveType || !formData.fromDate || !formData.toDate || !formData.reason.trim()) {
+      toast.error("All fields are required.");
+      return;
+    }
+
+    const from = new Date(formData.fromDate);
+    const to = new Date(formData.toDate);
+
+    if (from > to) {
+      toast.error("From date cannot be after To date.");
+      return;
+    }
+
+    if (formData.reason.trim().length < 10) {
+      toast.error("Reason must be at least 10 characters.");
+      return;
+    }
+
     const toastId = toast.loading("Submitting leave request...");
 
     try {
       const payload = {
         ...formData,
-        userId: user?._id, // ✅ logged-in user ID
+        userId: user?._id, 
       };
 
       await api.post("/leave/add-leave", payload, {

@@ -1,5 +1,5 @@
-import bcrypt from "bcryptjs";
 import userModel from "../models/user.model.js";
+import Employee from "../models/emp.model.js";
 import jwt from "jsonwebtoken";
 
 const verifyUser = async (req, res, next) => {
@@ -23,6 +23,15 @@ const verifyUser = async (req, res, next) => {
 
     // Attach user to request for later use
     req.user = user;
+
+    // Fetch employee for employee role
+    if (user.role === "employee") {
+      const employee = await Employee.findOne({ userId: user._id }).populate("department");
+      req.employee = employee;
+    } else {
+      req.employee = null;
+    }
+
     next();
   } catch (error) {
     if (error.name === "JsonWebTokenError") {

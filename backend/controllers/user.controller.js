@@ -5,78 +5,7 @@ import jwt from "jsonwebtoken";
 import userMiddleware from "../middlewares/user.middleware.js";
 
 
-// export const LoginController = async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
 
-//     // console.log("req.body", req.body);
-    
-//     const user = await userModel.findOne({ email });
-
-//     if (!user) {
-//       res.status(404).json({ message: "User not found" });
-//     }
-
-//     const isValidPassword = await bcrypt.compare(password, user.password);
-//     if (!isValidPassword) {
-//       res.status(401).json({ message: "Invalid password" });
-//     }
-//     const token = jwt.sign(
-//       { _id: user._id, role: user.role },
-//       process.env.JWT_SECRET,
-//       {
-//         expiresIn: process.env.ACCESS_TOKEN_EXPIRY,
-//       }
-//     );
-
-//     const refreshToken = jwt.sign(
-//       {
-//         _id: user._id,
-//       },
-//       process.env.REFRESH_TOKEN_SECRET,
-//       {
-//         expiresIn: process.env.REFRESH_TOKEN_EXPIRY,
-//       }
-//     );
-
-//     user.refreshToken = refreshToken;
-//     user.save();
-
-//     const options = {
-//       httpOnly: true,
-//       secure: false, // must be false since localhost is not HTTPS
-//         sameSite: "lax", // works fine for dev
-//       //   path: "/",
-//     };
-
-
-//     // set the employee model
-//     const employee = await Employee.findOne({userId: user._id})
-
-//     res
-//       .status(200)
-//       .cookie("accessToken", token, options)
-//       .cookie("refreshToken", refreshToken, options)
-//       .json({
-//         message: "Login successful",
-//         token,
-//         user: {
-//           _id: user._id,
-//           name: user.name,
-//           email: user.email,
-//           role: user.role,
-//         },
-//         employee: {
-//           _id:employee._id
-//         },
-//       });
-
-//     // console.log("access token: ", req.cookies.accessToken);
-//     // console.log("refresh token: ", req.cookies.refreshToken);
-//   } catch (error) {
-//     res.status(400).json({ message: error.message });
-//   }
-// };
 export const LoginController = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -112,9 +41,8 @@ export const LoginController = async (req, res) => {
       sameSite: "lax",
     };
 
-    // ✅ Correct employee lookup
-    const employee = await Employee.findOne({ userId: user._id });
-  
+    // ✅ Correct employee lookup with full details
+    const employee = await Employee.findOne({ userId: user._id }).populate("department");
 
     res
       .status(200)
@@ -129,9 +57,15 @@ export const LoginController = async (req, res) => {
           email: user.email,
           role: user.role,
         },
-        employee: {
-          _id: employee?._id || null, // Handle case where employee might not exist
-        } // avoid crash if not found
+        employee: employee ? {
+          _id: employee._id,
+          name: employee.name,
+          userId: employee.userId,
+          employeeId: employee.employeeId,
+          department: employee.department,
+          designation: employee.designation,
+          salary: employee.salary,
+        } : null
       });
   } catch (error) {
     res.status(400).json({ message: error.message });

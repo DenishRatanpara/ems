@@ -1,5 +1,4 @@
 import salaryModel from '../models/salary.model.js';
-import Employee from '../models/user.model.js';
 import mongoose from 'mongoose';
 
 export const addSalaryController = async (req, res) => {
@@ -132,7 +131,11 @@ export const showSalary = async (req, res) => {
 
     let salaryDetail = await salaryModel
       .find({ employeeId: id })
-      .populate("employeeId", "name email userId");
+      .populate({
+        path: "employeeId",
+        select: "employeeId name userId",
+        populate: { path: "userId", select: "name email" },
+      });
 
     if (salaryDetail && salaryDetail.length > 0) {
       console.log("Found by employeeId:", salaryDetail);

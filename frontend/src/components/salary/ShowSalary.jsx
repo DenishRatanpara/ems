@@ -59,9 +59,17 @@ const ShowSalary = () => {
         <p className="mt-2 text-lg text-gray-600">
           Employee:{" "}
           <span className="font-semibold">
-            {salary[0]?.employeeId?.employeeId || "Unknown"}
+            {salary[0]?.employeeId?.userId?.name ||
+              salary[0]?.employeeId?.name ||
+              "Unknown"}
           </span>{" "}
-          {/* (ID: {salary[0]?.employeeId?._id || "N/A"}) */}
+          <span className="text-sm text-gray-500">
+            (
+            {salary[0]?.employeeId?.employeeId
+              ? `ID: ${salary[0].employeeId.employeeId}`
+              : "ID: N/A"}
+            )
+          </span>
         </p>
       </div>
 

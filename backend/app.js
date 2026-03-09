@@ -13,6 +13,7 @@ import salaryRouter from "./routes/salary.js";
 import empRouter from "./routes/emp.js";
 import leaveRouter from "./routes/leave.js";
 import setting from "./routes/setting.js";
+import dashboardRouter from "./routes/dashboard.js";
 
 dotenv.config();
 
@@ -29,11 +30,12 @@ app.use(cookieParser());
 
 app.use(cors({
   origin: [
-    process.env.CORS_ORIGIN, // for local dev
+    process.env.CORS_ORIGIN,
+    "http://localhost:5173",
+    "http://localhost:3000",
     "https://employee-management-frontend-ekvj.onrender.com",
-  // deployed frontend
-  ],
-  credentials: true, // if you are sending cookies or authorization headers
+  ].filter(Boolean),
+  credentials: true,
 }));
 
 
@@ -50,6 +52,7 @@ app.use("/employee", empRouter);
 app.use("/salary", salaryRouter);
 app.use("/leave", leaveRouter);
 app.use("/settings", setting);
+app.use("/dashboard", dashboardRouter);
 
 
 export default app;

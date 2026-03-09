@@ -37,7 +37,7 @@ const menuItems = [
   {
     name: "My Salary",
     icon: <WalletIcon size={20} />,
-    to: `/emp/salary/${user._id}` 
+    to: (user || employee) ? `/emp/salary/${employee?._id || user?._id}` : "/emp/salary",
   },
   {
     name: "Settings",

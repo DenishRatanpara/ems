@@ -4,8 +4,8 @@ import * as departmentController from "../controllers/department.controller.js";
 
 const router = express.Router();
 
-// Add a new department
 router.get("/get", verify, departmentController.getDepartments);
+router.get("/get/:id", verify, departmentController.getDepartmentById);
 router.post("/add", verify, departmentController.addDepartment);
 // router.get("/edit/:id", verify, departmentController.editDepartment);
 router.put("/update/:id", verify, departmentController.updateDepartment);

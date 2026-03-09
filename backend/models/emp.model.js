@@ -11,7 +11,7 @@ const empSchema = new mongoose.Schema({
   dob: { type: Date, required: true },
   gender: { type: String, required: true },
   designation: { type: String, required: true },
-  department: { type:mongoose. Schema.Types.ObjectId, ref: "Department", required: true },
+  department: { type: mongoose.Schema.Types.ObjectId, ref: "Department", required: true },
   salary: { type: Number, required: true },
   phone: { type: Number, required: true },
 });

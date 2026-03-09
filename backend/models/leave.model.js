@@ -9,7 +9,7 @@ const leaveSchema = new mongoose.Schema({
   
   leaveType: {
     type: String,
-    enum: ["Sick Leave", "Casual Leave", "Annual Leave", "Maternity Leave"],
+    enum: ["Sick Leave", "Casual Leave", "Annual Leave", "Maternity Leave", "Other"],
     required: true,
   },
   fromDate: { type: Date, required: true },

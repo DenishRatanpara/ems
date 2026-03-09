@@ -8,18 +8,16 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
- 
+  const navigate = useNavigate();
 
-  // ✅ Clear user + token on logout
   const logout = () => {
-     const navigate = useNavigate();
     setUser(null);
     setEmployee(null);
     localStorage.removeItem("token");
     navigate("/");
   };
 
-  // ✅ Save user + token on login
+
   const login = (user, employee, token) => {
     setUser(user);
     setEmployee(employee);
@@ -28,7 +26,7 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  // ✅ Verify user on app start
+
   useEffect(() => {
     const verifyUser = async () => {
       try {

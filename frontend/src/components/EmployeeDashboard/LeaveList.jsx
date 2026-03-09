@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { useAuth } from "../../context/AuthProvider";
@@ -13,6 +13,7 @@ const LeaveList = () => {
 
   useEffect(() => {
     const fetchLeaves = async () => {
+      if (!user?._id) return;
       try {
         const response = await api.get(
           `/leave/show/${user._id}`,
@@ -22,22 +23,22 @@ const LeaveList = () => {
             },
           }
         );
-        setLeaves(response.data.leaves);
-        console.log(response.data.leaves);
+        setLeaves(response.data.leaves || []);
       } catch (error) {
         console.error("Error fetching leaves:", error);
         toast.error("Failed to fetch leaves");
       }
     };
     fetchLeaves();
-  }, []);
+  }, [user?._id]);
 
-  // filter
+  // filter - use employeeId.name (populated) or leaveType/status
   const filteredLeaves = leaves.filter(
     (leave) =>
-      leave.name?.toLowerCase().includes(search.toLowerCase()) ||
+      leave.employeeId?.name?.toLowerCase().includes(search.toLowerCase()) ||
       leave.leaveType?.toLowerCase().includes(search.toLowerCase()) ||
-      leave.status?.toLowerCase().includes(search.toLowerCase())
+      leave.status?.toLowerCase().includes(search.toLowerCase()) ||
+      leave.reason?.toLowerCase().includes(search.toLowerCase())
   );
 
   // format date helper
@@ -102,6 +103,7 @@ const LeaveList = () => {
                 <th className="py-3 px-4 text-left">From</th>
                 <th className="py-3 px-4 text-left">To</th>
                 <th className="py-3 px-4 text-left">Status</th>
+                <th className="py-3 px-4 text-left">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -109,7 +111,7 @@ const LeaveList = () => {
                 filteredLeaves.map((leave, index) => (
                   <tr key={leave._id} className="hover:bg-gray-50 transition">
                     <td className="py-3 px-4 font-medium">{index + 1}</td>
-                    <td className="py-3 px-4">{leave.name}</td>
+                    <td className="py-3 px-4">{leave.employeeId?.name || "-"}</td>
                     <td className="py-3 px-4">{leave.leaveType}</td>
                     <td className="py-3 px-4">{formatDate(leave.fromDate)}</td>
                     <td className="py-3 px-4">{formatDate(leave.toDate)}</td>
@@ -126,11 +128,33 @@ const LeaveList = () => {
                         {leave.status}
                       </span>
                     </td>
+                    <td className="py-3 px-4">
+                      {leave.status === "Pending" && (
+                        <button
+                          onClick={async () => {
+                            if (!window.confirm("Delete this leave request?")) return;
+                            try {
+                              await api.delete(`/leave/delete/${leave._id}`, {
+                                headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+                              });
+                              toast.success("Leave deleted");
+                              setLeaves((prev) => prev.filter((l) => l._id !== leave._id));
+                            } catch (err) {
+                              toast.error(err.response?.data?.message || "Failed to delete");
+                            }
+                          }}
+                          className="btn btn-sm btn-ghost text-red-600 hover:bg-red-50"
+                          title="Delete"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      )}
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6" className="text-center text-gray-500 py-6">
+                  <td colSpan="7" className="text-center text-gray-500 py-6">
                     🚫 No results found
                   </td>
                 </tr>

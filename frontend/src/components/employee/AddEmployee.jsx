@@ -20,6 +20,7 @@ const AddEmployee = () => {
     address: "",
     profileImage: null,
   });
+  const [errors, setErrors] = useState({});
 
   // console.log("form data: ", formData);
   
@@ -50,8 +51,70 @@ const AddEmployee = () => {
     }
   };
 
+  const validate = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim() || formData.name.trim().length < 3) {
+      newErrors.name = "Name must be at least 3 characters.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      newErrors.email = "Enter a valid email address.";
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone is required.";
+    } else if (!/^\d{10}$/.test(formData.phone.trim())) {
+      newErrors.phone = "Phone must be 10 digits.";
+    }
+
+    if (!formData.salary || Number(formData.salary) <= 0) {
+      newErrors.salary = "Salary must be greater than 0.";
+    }
+
+    if (!formData.employeeId.trim()) {
+      newErrors.employeeId = "Employee ID is required.";
+    }
+
+    if (!formData.password || formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters.";
+    }
+
+    if (!formData.department) {
+      newErrors.department = "Department is required.";
+    }
+
+    if (!formData.role) {
+      newErrors.role = "Role is required.";
+    }
+
+    if (!formData.gender) {
+      newErrors.gender = "Gender is required.";
+    }
+
+    if (!formData.dob) {
+      newErrors.dob = "Date of birth is required.";
+    }
+
+    if (!formData.address.trim()) {
+      newErrors.address = "Address is required.";
+    }
+
+    return newErrors;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+
     const formDataObj = new FormData();
 
     Object.keys(formData).forEach((key) => {
@@ -97,6 +160,9 @@ const AddEmployee = () => {
                 placeholder="John Doe"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.name && (
+                <p className="text-sm text-red-500 mt-1">{errors.name}</p>
+              )}
             </div>
 
             {/* Email */}
@@ -113,6 +179,9 @@ const AddEmployee = () => {
                 placeholder="john@example.com"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.email && (
+                <p className="text-sm text-red-500 mt-1">{errors.email}</p>
+              )}
             </div>
 
             {/* Phone */}
@@ -129,6 +198,9 @@ const AddEmployee = () => {
                 placeholder="+91 9876543210"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.phone && (
+                <p className="text-sm text-red-500 mt-1">{errors.phone}</p>
+              )}
             </div>
 
             {/* Gender */}
@@ -148,6 +220,9 @@ const AddEmployee = () => {
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
               </select>
+              {errors.gender && (
+                <p className="text-sm text-red-500 mt-1">{errors.gender}</p>
+              )}
             </div>
 
             {/* DOB */}
@@ -163,6 +238,9 @@ const AddEmployee = () => {
                 required
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.dob && (
+                <p className="text-sm text-red-500 mt-1">{errors.dob}</p>
+              )}
             </div>
 
             {/* Department */}
@@ -184,6 +262,9 @@ const AddEmployee = () => {
                   </option>
                 ))}
               </select>
+              {errors.department && (
+                <p className="text-sm text-red-500 mt-1">{errors.department}</p>
+              )}
             </div>
 
             {/* Designation */}
@@ -218,6 +299,9 @@ const AddEmployee = () => {
 
                 <option value="employee">employee</option>
               </select>
+              {errors.role && (
+                <p className="text-sm text-red-500 mt-1">{errors.role}</p>
+              )}
             </div>
 
             {/* Salary */}
@@ -234,6 +318,9 @@ const AddEmployee = () => {
                 placeholder="40000"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.salary && (
+                <p className="text-sm text-red-500 mt-1">{errors.salary}</p>
+              )}
             </div>
 
             {/* Employee ID */}
@@ -250,6 +337,11 @@ const AddEmployee = () => {
                 placeholder="EMP12345"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.employeeId && (
+                <p className="text-sm text-red-500 mt-1">
+                  {errors.employeeId}
+                </p>
+              )}
             </div>
 
             {/* Password */}
@@ -266,6 +358,9 @@ const AddEmployee = () => {
                 placeholder="*******"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.password && (
+                <p className="text-sm text-red-500 mt-1">{errors.password}</p>
+              )}
             </div>
 
             {/* Address */}
@@ -282,6 +377,9 @@ const AddEmployee = () => {
                 placeholder="123 Street, City, State"
                 className="w-full px-4 py-2 border rounded-lg shadow-sm resize-none focus:ring-2 focus:ring-blue-500 outline-none"
               />
+              {errors.address && (
+                <p className="text-sm text-red-500 mt-1">{errors.address}</p>
+              )}
             </div>
 
             {/* Photo */}

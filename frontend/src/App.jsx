@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import AdminDashbord from "./pages/AdminDashbord";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
@@ -14,6 +14,7 @@ import EmpView from "./components/employee/EmpView";
 import EmpEdit from "./components/employee/EmpEdit";
 import AddSalary from "./components/salary/AddSalary";
 import ShowSalary from "./components/salary/ShowSalary";
+import AdminLeaveList from "./components/admin/AdminLeaveList";
 import EmployeeSummary from "./components/EmployeeDashboard/EmployeeSummery";
 import LeaveList from "./components/EmployeeDashboard/LeaveList";
 import AddLeave from "./components/EmployeeDashboard/AddLeave";
@@ -23,8 +24,7 @@ import Setting from "./components/EmployeeDashboard/Setting";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
         <Route path="/" element={<Login />} />
 
         <Route
@@ -48,6 +48,7 @@ function App() {
           <Route path="/admin/add-employee" element={<AddEmployee />} />
           <Route path="/admin/employee/salary/add" element={<AddSalary />} />
           <Route path="/admin/employee/salary/:id" element={<ShowSalary />} />
+          <Route path="/admin/leave" element={<AdminLeaveList />} />
         </Route>
 
         <Route
@@ -74,7 +75,6 @@ function App() {
               <Route path="/emp/settings/" element={<Setting/>} />
         </Route>
       </Routes>
-    </BrowserRouter>
   );
 }
 

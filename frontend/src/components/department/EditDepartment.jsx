@@ -11,37 +11,12 @@
       description: "",
     });
 
-    // useEffect(() => {
-    //   const fetchDepartment = async () => {
-    //     try {
-    //       const response = await axios.get(
-    //         `http://localhost:4000/department/${id}`,
-    //         {
-    //           headers: {
-    //             Authorization: `Bearer ${localStorage.getItem("token")}`,
-    //             "Content-Type": "application/json",
-    //           },
-    //         }
-    //       );
-
-    //       if (response.status === 200) {
-    //         setDepartment(response.data);
-    //       } else {
-    //         console.error("Failed to fetch department");
-    //       }
-    //     } catch (error) {
-    //       console.error("Error fetching department:", error);
-    //     }
-    //   };
-
-    //   fetchDepartment();
-    // }, [id]);
+  
     useEffect(() => {
       const fetchDepartment = async () => {
         try {
           const response = await api.get(
-            "/department/get",
-
+            `/department/get/${id}`,
             {
               headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -50,24 +25,19 @@
             }
           );
 
-          if (response.status === 200) {
-            const data = response.data.map((dep, id) => ({
-              id: dep._id,
-              departmentName: dep.departmentName,
-            }));
-
-            setDepartments(data);
-            console.log(data);
-          } else {
-            console.error("Failed to fetch departments");
+          if (response.status === 200 && response.data) {
+            setDepartments({
+              departmentName: response.data.departmentName || "",
+              description: response.data.description || "",
+            });
           }
         } catch (error) {
-          console.error("Error fetching departments:", error);
+          console.error("Error fetching department:", error);
         }
       };
 
       fetchDepartment();
-    }, []);
+    }, [id]);
     const handleChange = (e) => {
       const { name, value } = e.target;
       setDepartments((prev) => ({
@@ -126,6 +96,7 @@
               </label>
               <textarea
                 name="description"
+                value={departments.description}
                 onChange={handleChange}
                 placeholder="Enter department description"
                 rows={4}

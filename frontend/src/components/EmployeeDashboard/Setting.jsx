@@ -26,6 +26,8 @@ const Setting = () => {
       userId: user._id,
       oldpassword: oldPassword,
       newpassword: newPassword,
+    }, {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
     });
 
     setMessage(res.data.message || "Password changed successfully!");

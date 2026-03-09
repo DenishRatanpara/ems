@@ -4,27 +4,18 @@ import { useAuth } from "../../context/AuthProvider";
 
 const Navbar = () => {
   const token = localStorage.getItem("token");
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   const handleLogout = async () => {
     try {
-      // Call backend logout API
-      await api.post(
-        "/users/logout",
-        {},
-        {
-          withCredentials: true,
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await api.post("/users/logout", {}, {
+        withCredentials: true,
+        headers: { Authorization: `Bearer ${token}` },
+      });
     } catch (error) {
       console.error("Logout failed:", error);
     } finally {
-      // Always clear token on client-side
-      localStorage.removeItem("token");
-      window.location.href = "/"; // or navigate("/") if using react-router
+      logout();
     }
   };
 

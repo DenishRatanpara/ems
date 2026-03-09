@@ -16,7 +16,7 @@ const AdminDashbord = () => {
 
     // Admin-only check
     if (!user) {
-      navigate("/login"); // Not logged in
+      navigate("/"); // Not logged in
     } else if (user.role !== "admin") {
       navigate("/unauthorized"); // Logged in but not admin
     }

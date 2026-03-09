@@ -35,11 +35,11 @@ const AdminSidebar = () => {
       icon: <WalletIcon size={20} />,
       to: "/admin/employee/salary/add",
     },
-    {
-      name: "Settings",
-      icon: <SettingsIcon size={20} />,
-      to: "/admin/settings",
-    },
+    // {
+    //   name: "Settings",
+    //   icon: <SettingsIcon size={20} />,
+    //   to: "/admin/settings",
+    // },
   ];
 
   return (

@@ -7,6 +7,7 @@ const AddDepartment = () => {
     departmentName: "",
     description: "",
   });
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -18,6 +19,14 @@ const AddDepartment = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
+    const name = department.departmentName.trim();
+    if (!name || name.length < 3) {
+      setError("Department name must be at least 3 characters.");
+      return;
+    }
+
     try {
       const response = await api.post(
         "/department/add",
@@ -34,6 +43,9 @@ const AddDepartment = () => {
       navigate("/admin/departments");
     } catch (error) {
       console.error("Error adding department:", error);
+      setError(
+        error.response?.data?.message || "Failed to add department. Try again."
+      );
     }
   };
 
@@ -43,6 +55,12 @@ const AddDepartment = () => {
         <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
           Add New Department
         </h2>
+
+        {error && (
+          <div className="mb-4 text-red-600 text-sm font-medium text-center bg-red-100 p-2 rounded">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Department Name */}
